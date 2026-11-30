@@ -206,10 +206,29 @@
           'The next step is to prepare the datasets and develop a first version of the classifier, on which both the search and the decision model depend.'
         ]
       },
+      {
+        id: 'ch2-week-03',
+        title: 'Week 3 - From Data to the First Models',
+        period: 'Challenge 02 · Week 03',
+        status: 'Published',
+        excerpt: 'The team worked on the Machine Learning component, from the preparation and analysis of the data to the training and comparison of the first classifiers.',
+        summary: [
+          'Collection, analysis and preparation of the training data',
+          'Training and comparison of the first classifiers',
+          'Identification of current limitations and definition of the next steps'
+        ],
+        paragraphs: [
+          'During the third week, we focused on the Machine Learning component of the project, a classifier that estimates the probability of a text containing a prompt injection. The work followed the phases of the CRISP-DM methodology. The classifier must be fast and able to handle texts of any length, since the search will use it to evaluate many excerpts of each document. Letting an attack through is more serious than removing a harmless sentence, so recall on attacks was chosen as the main metric, with the F1 score used to keep a balance with precision.',
+          'We combined five public datasets from Hugging Face, with around 38,000 texts, of which about a quarter are attacks. The exploratory analysis showed that the proportion of attacks varies considerably between datasets, which creates the risk of the model learning to recognise the source of a text rather than the attack. It also revealed duplicated texts and some incorrect labels, and showed that most attack techniques appear in only one dataset, which makes generalisation to new sources more difficult. After cleaning the data, 30% was set aside for the final evaluation, and all intermediate decisions were made through cross-validation on the remaining 70%.',
+          'Each text is represented using word-level and character-level features, complemented by indicators of obfuscation and a small set of rules for known attack patterns. We compared logistic regression and Naive Bayes with simple baselines, such as a keyword rule, tuning each model and testing which groups of features were worth including. Both models clearly outperformed the baselines, with F1 scores above 0.92 in cross-validation, while the keyword rule detected only about a fifth of the attacks. The character-level features were the ones that improved the results the most.',
+          'For now, logistic regression is the best model, with the highest F1 score and better-calibrated probabilities, which is important because the search will use these probabilities directly. The results also point to some weaknesses. Some benign texts, such as long role-play requests, are still confused with attacks, and the strongest signals of benign text are words typical of a single dataset, suggesting that the model still partly recognises the source of the text.',
+          'The next steps are to test other models, review and extend the features, and add more datasets to reduce the dependence on the source. We will also evaluate the classifier on a source not seen during training and calibrate its probabilities, before starting the Planning and Decision Making component.'
+        ]
+      },
       // {
-      //   id: 'ch2-week-03',
-      //   title: 'Week 3 -',
-      //   period: 'Challenge 02 · Week 03',
+      //   id: 'ch2-week-04',
+      //   title: 'Week 4 -',
+      //   period: 'Challenge 02 · Week 04',
       //   status: 'Published',
       //   excerpt: '',
       //   summary: [
@@ -298,12 +317,19 @@
             tags: ['Prompt injection', 'Text classification', 'Search', 'Linear programming'],
             href: '#/reports/ch2-week-02'
           },
+          {
+            title: 'Week 3 - From Data to the First Models',
+            date: 'Week 03',
+            excerpt: 'The team worked on the Machine Learning component, from the preparation and analysis of the data to the training and comparison of the first classifiers.',
+            tags: ['Machine learning', 'CRISP-DM', 'Data preparation', 'Text classification'],
+            href: '#/reports/ch2-week-03'
+          },
           // {
-          //   title: 'Week 3 -',
-          //   date: 'Week 03',
+          //   title: 'Week 4 -',
+          //   date: 'Week 04',
           //   excerpt: '',
           //   tags: [''],
-          //   href: '#/reports/ch2-week-03'
+          //   href: '#/reports/ch2-week-04'
           // }
         ]
       }
