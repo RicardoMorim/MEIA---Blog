@@ -225,19 +225,25 @@
           'The next steps are to test other models, review and extend the features, and add more datasets to reduce the dependence on the source. We will also evaluate the classifier on a source not seen during training and calibrate its probabilities, before starting the Planning and Decision Making component.'
         ]
       },
-      // {
-      //   id: 'ch2-week-04',
-      //   title: 'Week 4 -',
-      //   period: 'Challenge 02 · Week 04',
-      //   status: 'Published',
-      //   excerpt: '',
-      //   summary: [
-      //     ''
-      //   ],
-      //   paragraphs: [
-      //     ''
-      //   ]
-      // }
+      {
+    id: 'ch2-week-04',
+    title: 'Week 4 - From the Classifier to the Decision',
+    period: 'Challenge 02 · Week 04',
+    status: 'Published',
+    excerpt: 'The team closed the Machine Learning component with the final detector, evaluated the cleaning search and extended the decision model with attack types and the assignment of review work.',
+    summary: [
+      'Completion of the Machine Learning component and choice of the final detector',
+      'Formulation and evaluation of the cleaning search, with six algorithms compared',
+      'Extension of the decision model with attack types, severity and reviewers'
+    ],
+    paragraphs: [
+      'During the fourth week the three components advanced in parallel, each in the hands of different members. The Machine Learning one was closed. Six model families were compared against the simple baselines, and calibrated logistic regression remained the best choice, with the probabilities closest to the real frequencies, which matters because the search uses them directly. Evaluated once on the data set aside at the start, it finds 94% of the attacks with a false alarm rate of 1.4%. On sources never seen during training, however, recall falls to between a third and a half: the dependence on the source that we reported last week is still there. Instead of adding datasets, we tried synthetic data, which lifted the hardest attacks from 1% to 48% but paid for it in false alarms, so it was not adopted.',
+      'The second component removes sentences from a document until the estimated probability of what is left falls below the threshold. When to start the search turned out to matter more than which sentences to remove: scoring pairs of consecutive sentences instead of the whole document raised the share of long attacked documents on which the search starts from 57% to 100%. Six algorithms were then compared, and they all converge at a similar cost, with the genetic algorithm costing four times more for the same answer. There is no A star and no simulated annealing here, as the proposal had foreseen: the probability is a black box and is not monotone, so no informative heuristic is admissible and the ordered best-first search is what remains of that family.',
+      'The same benchmark exposed the real limit, and it is not the algorithm. The smallest removal that satisfies the detector leaves around 80% of the injected task in the document. We therefore trained a second detector for document content, whose benign examples are pieces of real documents, so that instruction language can count as evidence. It lets through less than half as much of the attacker instruction while changing fewer clean documents, although it also flags polite requests of the kind our evaluation does not contain.',
+      'The third component was reworked after the feedback that our first formulation was too direct. Each flagged document now receives a type of attack, grouped by what the attacker wants, and a severity taken from published references rather than invented by us, and the review work is assigned to a team of reviewers of different seniority. The result is a transportation problem that also prices one extra review. What lowers the real cost is planning with a limited capacity: a plain threshold rule costs about half again as much, while the types and the seniority rule add little on this batch. One number changed the model: in 45% of the cleaned attacked documents part of the attacker instruction was still there, so the planner cannot take the detector at its word.',
+      'We also built a dashboard that scores a text live, shows the trace of the decision and solves the decision model again with other costs, and a single command that rebuilds the data and the models from scratch. The next steps are to measure the cost on business text, confirm the thresholds outside the evaluation, and start the final report and the pitch.'
+    ]
+  }
     ],
 
     projects: [
@@ -324,13 +330,13 @@
             tags: ['Machine learning', 'CRISP-DM', 'Data preparation', 'Text classification'],
             href: '#/reports/ch2-week-03'
           },
-          // {
-          //   title: 'Week 4 -',
-          //   date: 'Week 04',
-          //   excerpt: '',
-          //   tags: [''],
-          //   href: '#/reports/ch2-week-04'
-          // }
+          {
+              title: 'Week 4 - From the Classifier to the Decision',
+              date: 'Week 04',
+              excerpt: 'The team closed the Machine Learning component with the final detector, evaluated the cleaning search and extended the decision model with attack types and the assignment of review work.',
+              tags: ['Machine learning', 'Search', 'Linear programming', 'Prompt injection'],
+              href: '#/reports/ch2-week-04'
+            }
         ]
       }
     ]
