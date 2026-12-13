@@ -243,7 +243,26 @@
       'The third component was reworked after the feedback that our first formulation was too direct. Each flagged document now receives a type of attack, grouped by what the attacker wants, and a severity taken from published references rather than invented by us, and the review work is assigned to a team of reviewers of different seniority. The result is a transportation problem that also prices one extra review. What lowers the real cost is planning with a limited capacity: a plain threshold rule costs about half again as much, while the types and the seniority rule add little on this batch. One number changed the model: in 45% of the cleaned attacked documents part of the attacker instruction was still there, so the planner cannot take the detector at its word.',
       'We also built a dashboard that scores a text live, shows the trace of the decision and solves the decision model again with other costs, and a single command that rebuilds the data and the models from scratch. The next steps are to measure the cost on business text, confirm the thresholds outside the evaluation, and start the final report and the pitch.'
     ]
-  }
+  },
+      {
+        id: 'ch2-week-05',
+        title: 'Week 5 - Revisiting the Evaluation',
+        period: 'Challenge 02 · Week 05',
+        status: 'Published',
+        excerpt: 'The team addressed two sources of data leakage, chose the detector using criteria defined in advance and found that detecting an attack is not the same as neutralising it.',
+        summary: [
+          'Identification of two sources of data leakage and measures to address them',
+          'Choice of the detector based on acceptance criteria defined in advance',
+          'Analysis of the cleaning results and consolidation of the prototype'
+        ],
+        paragraphs: [
+          'During the fifth week, we re-evaluated the decision model to confirm the reliability of its results and identified two sources of data leakage. Some of the texts used in the evaluation had already been seen by the detectors during training, and the training and test data contained very similar versions of the same attacks. These problems made the results more optimistic than they should have been. We addressed both issues and introduced a check, run before every measurement, which ensures that no model is evaluated on texts it has seen during training, or on very similar versions of them.',
+          'The threshold of the new document detector was chosen on a calibration batch, separate from the evaluation data. We then compared this detector with the original one using acceptance criteria defined before analysing the results, so that the choice would not be influenced by them. The new detector performed better on some indicators, achieving a lower cost and letting fewer attacks through, but it altered more benign documents than the criteria allowed. As it did not meet all the acceptance criteria, we kept the original detector.',
+          'The revised evaluation also revealed an important limitation of the cleaning. In the calibration batch, part of the malicious instruction was still present in 70% of the attacked documents that the search considered clean (30 of 43). Under the current costs, cleaning is therefore never preferable to blocking, and the adopted plan does not clean any document. Even so, planning with a limited review capacity reduces the cost by 37% compared with a simple threshold rule, although the complete model does not perform significantly better than a greedy heuristic.',
+          'In parallel, we consolidated the prototype. The three components are now integrated, automated tests run with every change, and a single script reconstructs the experimental pipeline and reproduces the results obtained so far. Processing new batches of documents from start to finish, however, is not yet implemented. We also developed new experimental features, whose evaluation is still pending. On the methodological side, we identified an admissible heuristic for A* in the window-based formulation. This finding updates the conclusion reached in the fourth week and opens a line of work that remains to be explored.',
+          'The main lesson of the week is that detecting an attack does not necessarily mean neutralising it. The search stops when the detector no longer recognises the attack, even if part of the malicious instruction remains in the document. The next step is therefore to improve the cleaning strategy, starting with an approach that removes the whole region of the injection, so that cleaning becomes an effective alternative to blocking.'
+        ]
+      }
     ],
 
     projects: [
@@ -336,7 +355,14 @@
               excerpt: 'The team closed the Machine Learning component with the final detector, evaluated the cleaning search and extended the decision model with attack types and the assignment of review work.',
               tags: ['Machine learning', 'Search', 'Linear programming', 'Prompt injection'],
               href: '#/reports/ch2-week-04'
-            }
+            },
+          {
+            title: 'Week 5 - Revisiting the Evaluation',
+            date: 'Week 05',
+            excerpt: 'The team addressed two sources of data leakage, chose the detector using criteria defined in advance and found that detecting an attack is not the same as neutralising it.',
+            tags: ['Data leakage', 'Evaluation', 'Linear programming', 'Prototype'],
+            href: '#/reports/ch2-week-05'
+          }
         ]
       }
     ]
